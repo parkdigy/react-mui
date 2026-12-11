@@ -2,7 +2,7 @@
   "name": "@pdg/react-mui",
   "title": "Typescript React MUI Helper Module",
   "description": "Typescript React MUI Helper Module",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.esm.js",

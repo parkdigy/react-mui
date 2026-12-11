@@ -1,16 +1,27 @@
 import React from 'react';
 import { HomeProps as Props } from './Home.types';
-import { Box, useTheme } from '@mui/material';
-import { mergeSx, parseSxValue } from '../../../../src';
+import { Box } from '@mui/material';
+import { mergeSx, useBreakpoint, useBreakpointSxValue, useParseSxValue } from '../../../../src';
 
-export const Home = ({ color = 'primary' }: Props) => {
-  const theme = useTheme();
+export const Home = ({ color: initColor = { xs: 'secondary', sm: 'error', md: 'warning', lg: 'primary' } }: Props) => {
+  /********************************************************************************************************************
+   * Use
+   * ******************************************************************************************************************/
+
+  const breakPoint = useBreakpoint();
+  const parseSxValue = useParseSxValue();
+  const color = useBreakpointSxValue(initColor);
+
+  /********************************************************************************************************************
+   * Render
+   * ******************************************************************************************************************/
+
   return (
     <Box
       sx={mergeSx(
         { color: 'magenta' },
         {
-          color: parseSxValue(theme, 'color', color, (value) => {
+          color: parseSxValue('color', color, (value) => {
             switch (value) {
               case 'primary':
               case 'secondary':
@@ -26,7 +37,7 @@ export const Home = ({ color = 'primary' }: Props) => {
         }
       )}
     >
-      react-mui
+      react-mui ({breakPoint})
     </Box>
   );
 };
