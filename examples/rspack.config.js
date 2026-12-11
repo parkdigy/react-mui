@@ -57,9 +57,11 @@ class MyHtmlPlugin {
 const alias = {};
 if (TsConfigJson.compilerOptions.paths) {
   const paths = TsConfigJson.compilerOptions.paths;
-  Object.keys(paths).forEach((key) => {
-    alias[key] = path.resolve(__dirname, paths[key][0]);
-  });
+  for (const [specifier, [target]] of Object.entries(paths)) {
+    if (!/\.d\.[cm]?ts$/.test(target)) {
+      alias[specifier] = path.resolve(__dirname, target);
+    }
+  }
 }
 
 /********************************************************************************************************************
