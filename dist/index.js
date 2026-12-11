@@ -84,11 +84,13 @@ function _unsupportedIterableToArray(r, a) {
     value = _ref2[2],
     callback = _ref2[3];
   var transform = function transform(item) {
-    if (item == null) return item;
+    if (item === null) return null;
+    if (item === undefined) return undefined;
     return callback(item);
   };
   var resolved = theme !== undefined && typeof value === 'function' ? value(theme) : value;
-  if (resolved == null) return resolved;
+  if (resolved === null) return null;
+  if (resolved === undefined) return undefined;
   if (Array.isArray(resolved)) return resolved.map(transform);
   if (_typeof(resolved) === 'object') {
     var breakpoints = resolved;
@@ -101,5 +103,5 @@ function _unsupportedIterableToArray(r, a) {
     }
     return result;
   }
-  return callback(resolved);
+  return transform(resolved);
 }exports.mergeSx=mergeSx;exports.parseSxValue=parseSxValue;

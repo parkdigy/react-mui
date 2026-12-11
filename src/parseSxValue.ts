@@ -1,52 +1,64 @@
 import type { AllSystemCSSProperties, ResponsiveStyleValue, SystemCssProperties } from '@mui/system';
 import type { Theme } from '@mui/material';
 
-export function parseSxValue<Name extends keyof AllSystemCSSProperties>(
+type CssValue = string | number | readonly (string | number)[] | undefined;
+type SxValue<Value> = ResponsiveStyleValue<Value> | readonly (Value | null)[];
+
+export function parseSxValue<
+  Name extends keyof AllSystemCSSProperties,
+  const Value extends CssValue = AllSystemCSSProperties[Name],
+>(
   name: Name,
-  value: ResponsiveStyleValue<AllSystemCSSProperties[Name]> | null,
-  callback: (value: AllSystemCSSProperties[Name]) => AllSystemCSSProperties[Name]
+  value: SxValue<Value> | null,
+  callback: (value: NonNullable<NoInfer<Value>>) => AllSystemCSSProperties[Name]
 ): ResponsiveStyleValue<AllSystemCSSProperties[Name]> | null;
-export function parseSxValue<T extends Theme, Name extends keyof SystemCssProperties<T>>(
+export function parseSxValue<
+  T extends Theme,
+  Name extends keyof AllSystemCSSProperties,
+  const Value extends CssValue = AllSystemCSSProperties[Name],
+>(
   theme: T,
   name: Name,
-  value: SystemCssProperties<T>[Name],
-  callback: (value: AllSystemCSSProperties[Name]) => AllSystemCSSProperties[Name]
+  value: SxValue<Value> | ((theme: T) => SxValue<Value>) | null,
+  callback: (value: NonNullable<NoInfer<Value>>) => AllSystemCSSProperties[Name]
 ): SystemCssProperties<T>[Name];
-export function parseSxValue<T extends Theme, CssValue>(
+export function parseSxValue<T extends Theme, Value, Result>(
   ...args:
     | [
         name: keyof AllSystemCSSProperties,
-        value: ResponsiveStyleValue<CssValue> | null,
-        callback: (value: CssValue) => CssValue,
+        value: SxValue<Value> | null,
+        callback: (value: NonNullable<Value>) => Result,
       ]
     | [
         theme: T,
         name: keyof AllSystemCSSProperties,
-        value: ResponsiveStyleValue<CssValue> | ((theme: T) => ResponsiveStyleValue<CssValue>) | null,
-        callback: (value: CssValue) => CssValue,
+        value: SxValue<Value> | ((theme: T) => SxValue<Value>) | null,
+        callback: (value: NonNullable<Value>) => Result,
       ]
-): ResponsiveStyleValue<CssValue> | null {
+): ResponsiveStyleValue<Result | undefined> | null {
   const [theme, , value, callback] = args.length === 3 ? ([undefined, ...args] as const) : args;
-  const transform = (item: CssValue | null) => {
-    if (item == null) return item;
+  const transform = (item: Value | null | undefined) => {
+    if (item === null) return null;
+    if (item === undefined) return undefined;
     return callback(item);
   };
 
   const resolved =
     theme !== undefined && typeof value === 'function'
-      ? (value as (theme: T) => ResponsiveStyleValue<CssValue>)(theme)
+      ? (value as (theme: T) => SxValue<Value>)(theme)
       : value;
-  if (resolved == null) return resolved;
-  if (Array.isArray(resolved)) return (resolved as readonly (CssValue | null)[]).map(transform);
+  if (resolved === null) return null;
+  if (resolved === undefined) return undefined;
+  if (Array.isArray(resolved)) return (resolved as readonly (Value | null)[]).map(transform);
 
   if (typeof resolved === 'object') {
-    const breakpoints = resolved as Record<string, CssValue | null>;
-    const result: Record<string, CssValue | null> = {};
+    const breakpoints = resolved as Record<string, Value | null>;
+    const result: Record<string, Result | null | undefined> = {};
     for (const [key, item] of Object.entries(breakpoints)) {
       result[key] = transform(item);
     }
     return result;
   }
 
-  return callback(resolved as CssValue);
+  return transform(resolved as Value);
 }

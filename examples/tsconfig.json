@@ -12,7 +12,9 @@
     "resolveJsonModule": true,
     "preserveSymlinks": true,
     "paths": {
-      "@comp": ["./src/component"]
+      "@comp": ["./src/component"],
+      "@mui/material": ["./node_modules/@mui/material/index.d.mts"],
+      "@mui/system": ["./node_modules/@mui/system/index.d.mts"]
     },
     "typeRoots": ["node_modules/@types", "src/@types"]
   },
