@@ -4,7 +4,7 @@
 
 2026-11-02 기준 소스, 설정, npm 스크립트를 분석했다. 이 문서는 탐색 안내이며 실제 코드와 설정이 변경되면 해당 파일을 우선하고 문서도 갱신한다.
 
-`@pdg/npm-react-admin-layout-template`은 React 컴포넌트를 npm 패키지로 만들기 위한 템플릿이다. 현재 `src/HelloWorld.tsx`의 `HelloWorld`가 `src/index.ts`를 통해 이름 있는 내보내기로 공개되며, 예제는 이 소스를 직접 가져와 렌더링한다. 루트에 Jest 설정은 있지만 테스트 파일과 npm `test` 스크립트는 없다.
+`@pdg/react-mui`은 React 컴포넌트를 npm 패키지로 만들기 위한 템플릿이다. 현재 `src/HelloWorld.tsx`의 `HelloWorld`가 `src/index.ts`를 통해 이름 있는 내보내기로 공개되며, 예제는 이 소스를 직접 가져와 렌더링한다. 루트에 Jest 설정은 있지만 테스트 파일과 npm `test` 스크립트는 없다.
 
 ## 파일별 책임
 

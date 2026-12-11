@@ -1,11 +1,17 @@
-# @pdg/npm-react-admin-layout-template
+# @pdg/react-mui
 
-NPM React Admin Layout Template
+Typescript React MUI Helper Module
 
 ## 설치
 ```
-npm install -D @pdg/npm-react-admin-layout-template
+npm install -D @pdg/react-mui
 ```
+
+## 추가 패키지 설치
+```
+npm install -D @mui/material
+```
+
 
 ## 개발 및 에이전트 참고
 

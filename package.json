@@ -1,7 +1,7 @@
 {
-  "name": "@pdg/npm-react-admin-layout-template",
-  "title": "NPM React Admin Layout Template",
-  "description": "NPM React Admin Layout Template",
+  "name": "@pdg/react-mui",
+  "title": "Typescript React MUI Helper Module",
+  "description": "Typescript React MUI Helper Module",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -16,13 +16,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/parkdigy/npm-react-admin-layout-template.git",
-    "baseUrl": "https://github.com/parkdigy/npm-react-admin-layout-template"
+    "url": "git+https://github.com/parkdigy/react-mui.git",
+    "baseUrl": "https://github.com/parkdigy/react-mui"
   },
   "bugs": {
-    "url": "https://github.com/parkdigy/npm-react-admin-layout-template/issues"
+    "url": "https://github.com/parkdigy/react-mui/issues"
   },
-  "homepage": "https://github.com/parkdigy/npm-react-admin-layout-template#readme",
+  "homepage": "https://github.com/parkdigy/react-mui#readme",
   "files": [
     "dist",
     "README.md"
@@ -52,6 +52,7 @@
     "javascript"
   ],
   "peerDependencies": {
+    "@mui/material": "^9.6.0",
     "react": ">=19.0.0",
     "react-dom": ">=19.0.0"
   },
@@ -61,6 +62,7 @@
     "@babel/preset-react": "^7.29.17",
     "@babel/preset-typescript": "^7.29.17",
     "@eslint/js": "^9.39.5",
+    "@mui/material": "9.6.0",
     "@rollup/plugin-babel": "^7.2.1",
     "@rollup/plugin-commonjs": "^29.1.1",
     "@rollup/plugin-eslint": "^9.3.0",
