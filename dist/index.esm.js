@@ -78,7 +78,10 @@ function _iterableToArrayLimit(r, t) {
       o = true,
       f = false;
     try {
-      if (i = (e = e.call(r)).next, 0 === t) ; else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0);
+      if (i = (e = e.call(r)).next, 0 === t) {
+        if (Object(e) !== e) return;
+        o = !1;
+      } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0);
     } catch (r) {
       f = true, n = r;
     } finally {
@@ -249,60 +252,179 @@ function _temp(t0) {
   var query_1 = t0.query;
   return query_1.matches;
 }function useBreakpointSxValue(value) {
-  var $ = c(8);
+  var $ = c(9);
   var theme = useTheme$1();
   var breakpoint = useBreakpoint();
-  var t0;
-  if ($[0] !== theme || $[1] !== value) {
-    t0 = typeof value === "function" ? value(theme) : value;
-    $[0] = theme;
-    $[1] = value;
-    $[2] = t0;
-  } else {
-    t0 = $[2];
-  }
-  var resolved = t0;
-  if (resolved == null) {
-    return;
-  }
-  if (_typeof(resolved) !== "object") {
-    return resolved;
-  }
   var _theme$breakpoints = theme.breakpoints,
     keys = _theme$breakpoints.keys,
     values = _theme$breakpoints.values;
+  var t0;
   var t1;
-  if ($[3] !== breakpoint || $[4] !== keys || $[5] !== resolved || $[6] !== values) {
+  if ($[0] !== breakpoint || $[1] !== keys || $[2] !== theme || $[3] !== value || $[4] !== values) {
     t1 = Symbol["for"]("react.early_return_sentinel");
     bb0: {
-      var ordered = _toConsumableArray(keys).sort(function (a, b) {
-        return values[a] - values[b];
-      });
-      var array = Array.isArray(resolved) ? resolved : undefined;
-      var object = array ? undefined : resolved;
-      for (var index = ordered.indexOf(breakpoint); index >= 0; index = index - 1, index) {
-        var key = ordered[index];
-        if (key === undefined) {
-          continue;
+      var t2;
+      if ($[7] !== values) {
+        t2 = function t2(a, b) {
+          return values[a] - values[b];
+        };
+        $[7] = values;
+        $[8] = t2;
+      } else {
+        t2 = $[8];
+      }
+      var ordered = _toConsumableArray(keys).sort(t2);
+      var resolve = function resolve(input) {
+        var resolved = typeof input === "function" ? input(theme) : input;
+        if (resolved == null) {
+          return;
         }
-        var item = array ? array[index] : object === null || object === void 0 ? void 0 : object[key];
-        if (item != null) {
-          t1 = item;
+        if (_typeof(resolved) !== "object") {
+          return resolved;
+        }
+        var array = Array.isArray(resolved) ? resolved : undefined;
+        var object = array ? undefined : resolved;
+        for (var index = ordered.indexOf(breakpoint); index >= 0; index = index - 1, index) {
+          var key = ordered[index];
+          if (key === undefined) {
+            continue;
+          }
+          var item = array ? array[index] : object === null || object === void 0 ? void 0 : object[key];
+          if (item != null) {
+            return item;
+          }
+        }
+      };
+      if (value != null && _typeof(value) === "object" && !Array.isArray(value)) {
+        var entries = Object.entries(value);
+        if (entries.some(function (t3) {
+          var _t = _slicedToArray(t3, 1),
+            key_1 = _t[0];
+          return !keys.includes(key_1);
+        })) {
+          var result = {};
+          var _iterator = _createForOfIteratorHelper(entries),
+            _step;
+          try {
+            for (_iterator.s(); !(_step = _iterator.n()).done;) {
+              var _step$value = _slicedToArray(_step.value, 2),
+                key_0 = _step$value[0],
+                input_0 = _step$value[1];
+              result[key_0] = resolve(input_0);
+            }
+          } catch (err) {
+            _iterator.e(err);
+          } finally {
+            _iterator.f();
+          }
+          t1 = result;
           break bb0;
         }
       }
+      t0 = resolve(value);
     }
-    $[3] = breakpoint;
-    $[4] = keys;
-    $[5] = resolved;
-    $[6] = values;
-    $[7] = t1;
+    $[0] = breakpoint;
+    $[1] = keys;
+    $[2] = theme;
+    $[3] = value;
+    $[4] = values;
+    $[5] = t0;
+    $[6] = t1;
   } else {
-    t1 = $[7];
+    t0 = $[5];
+    t1 = $[6];
   }
   if (t1 !== Symbol["for"]("react.early_return_sentinel")) {
     return t1;
   }
+  return t0;
+}function useBreakpointValue(value) {
+  var $ = c(9);
+  var theme = useTheme$1();
+  var breakpoint = useBreakpoint();
+  var _theme$breakpoints = theme.breakpoints,
+    keys = _theme$breakpoints.keys,
+    values = _theme$breakpoints.values;
+  var t0;
+  var t1;
+  if ($[0] !== breakpoint || $[1] !== keys || $[2] !== theme || $[3] !== value || $[4] !== values) {
+    t1 = Symbol["for"]("react.early_return_sentinel");
+    bb0: {
+      var t2;
+      if ($[7] !== values) {
+        t2 = function t2(a, b) {
+          return values[a] - values[b];
+        };
+        $[7] = values;
+        $[8] = t2;
+      } else {
+        t2 = $[8];
+      }
+      var ordered = _toConsumableArray(keys).sort(t2);
+      var resolve = function resolve(input) {
+        var resolved = typeof input === "function" ? input(theme) : input;
+        if (resolved == null) {
+          return;
+        }
+        if (_typeof(resolved) !== "object") {
+          return resolved;
+        }
+        var array = Array.isArray(resolved) ? resolved : undefined;
+        var object = array ? undefined : resolved;
+        for (var index = ordered.indexOf(breakpoint); index >= 0; index = index - 1, index) {
+          var key = ordered[index];
+          if (key === undefined) {
+            continue;
+          }
+          var item = array ? array[index] : object === null || object === void 0 ? void 0 : object[key];
+          if (item != null) {
+            return item;
+          }
+        }
+      };
+      if (value != null && _typeof(value) === "object" && !Array.isArray(value)) {
+        var entries = Object.entries(value);
+        if (entries.some(function (t3) {
+          var _t = _slicedToArray(t3, 1),
+            key_1 = _t[0];
+          return !keys.includes(key_1);
+        })) {
+          var result = {};
+          var _iterator = _createForOfIteratorHelper(entries),
+            _step;
+          try {
+            for (_iterator.s(); !(_step = _iterator.n()).done;) {
+              var _step$value = _slicedToArray(_step.value, 2),
+                key_0 = _step$value[0],
+                input_0 = _step$value[1];
+              result[key_0] = resolve(input_0);
+            }
+          } catch (err) {
+            _iterator.e(err);
+          } finally {
+            _iterator.f();
+          }
+          t1 = result;
+          break bb0;
+        }
+      }
+      t0 = resolve(value);
+    }
+    $[0] = breakpoint;
+    $[1] = keys;
+    $[2] = theme;
+    $[3] = value;
+    $[4] = values;
+    $[5] = t0;
+    $[6] = t1;
+  } else {
+    t0 = $[5];
+    t1 = $[6];
+  }
+  if (t1 !== Symbol["for"]("react.early_return_sentinel")) {
+    return t1;
+  }
+  return t0;
 }function convertSxValue() {
   for (var _len = arguments.length, _ref = new Array(_len), _key = 0; _key < _len; _key++) {
     _ref[_key] = arguments[_key];
@@ -346,4 +468,4 @@ function useParseSxValue() {
     t0 = $[1];
   }
   return t0;
-}export{mergeSx,useBreakpoint,useBreakpointSxValue,useParseSxValue};
+}export{mergeSx,useBreakpoint,useBreakpointSxValue,useBreakpointValue,useParseSxValue};

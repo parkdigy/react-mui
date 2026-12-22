@@ -1,6 +1,6 @@
 import { useTheme } from '@mui/material';
 import type { Theme } from '@mui/material';
-import type { SystemCssProperties } from '@mui/system';
+import type { AllSystemCSSProperties, ResponsiveStyleValue, SystemCssProperties } from '@mui/system';
 import { useBreakpoint } from '../src/useBreakpoint';
 import { useBreakpointSxValue } from '../src/useBreakpointSxValue';
 
@@ -65,4 +65,39 @@ test('테마 함수를 평가하고 일반 값과 빈 값도 처리한다', () =
   expect(useBreakpointSxValue('')).toBe('');
   expect(useBreakpointSxValue(null)).toBeUndefined();
   expect(useBreakpointSxValue(undefined)).toBeUndefined();
+});
+
+test('여러 속성의 반응형 값과 테마 함수를 각각 계산한다', () => {
+  jest.mocked(useBreakpoint).mockReturnValue('md');
+  const result = useBreakpointSxValue({
+    color: { xs: 'red', lg: 'blue' },
+    width: [10, null, 30],
+    height: (currentTheme) => ({ xs: currentTheme.palette.primary.main }),
+    margin: null,
+  });
+  expect<Equal<typeof result.color, 'red' | 'blue' | undefined>>(true).toBe(true);
+  expect<Equal<typeof result.width, 10 | 30 | undefined>>(true).toBe(true);
+  expect(result).toEqual({ color: 'red', width: 30, height: '#123456', margin: undefined });
+});
+
+test('MUI 속성의 단일 호출과 객체 호출의 반환 타입이 같다', () => {
+  function check(color: SystemCssProperties<Theme>['color'], width: SystemCssProperties<Theme>['width']) {
+    const singleColor = useBreakpointSxValue(color);
+    const singleWidth = useBreakpointSxValue(width);
+    const result = useBreakpointSxValue({ color2: color, width });
+    expect<Equal<typeof singleColor, typeof result.color2>>(true).toBe(true);
+    expect<Equal<typeof singleWidth, typeof result.width>>(true).toBe(true);
+  }
+  expect(check).toBeDefined();
+});
+
+test('예제의 반응형 색상 유니언을 전달해도 반환 타입이 같다', () => {
+  type Color = 'primary' | 'secondary' | 'error' | 'info' | 'success' | 'warning';
+  type ResponsiveColor = ResponsiveStyleValue<Color | AllSystemCSSProperties['color']>;
+  function check(color: ResponsiveColor | ((theme: Theme) => ResponsiveColor) | null) {
+    const single = useBreakpointSxValue(color);
+    const { color2 } = useBreakpointSxValue({ color2: color });
+    expect<Equal<typeof single, typeof color2>>(true).toBe(true);
+  }
+  expect(check).toBeDefined();
 });

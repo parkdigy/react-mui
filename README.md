@@ -47,3 +47,9 @@ const color = parse('color', (theme) => ({ xs: theme.palette.primary.main }), (v
 ## `useBreakpointSxValue`
 
 `useBreakpointSxValue({ xs: 8, md: 16 })`은 현재 breakpoint가 `sm`이면 `8`, `md` 이상이면 `16`을 반환합니다. 반응형 배열은 테마의 breakpoint 너비 순서대로 해석하며, `null`과 `undefined`는 건너뜁니다. 현재 breakpoint 이하에 지정된 값이 없으면 `undefined`를 반환합니다.
+
+여러 속성은 `useBreakpointSxValue({ color: initColor, width: initWidth })`로 한 번에 계산할 수 있습니다.
+
+## `useBreakpointValue`
+
+`useBreakpointValue`는 반응형 값으로 불리언, 객체, 배열 등 임의의 값을 사용할 수 있습니다. 예를 들어 `useBreakpointValue({ xs: { columns: 1 }, md: { columns: 3 } })`은 현재 화면에 적용되는 객체를 반환합니다. 여러 값을 한 번에 처리할 때는 `useBreakpointValue({ visible: { xs: true }, options: { md: { columns: 3 } } })`처럼 전달합니다.
